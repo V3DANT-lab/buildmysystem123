@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   connect-src 'self' http://localhost:8888 http://localhost:3000 blob:;
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: blob:;
+                   worker-src 'self' blob:;
+                   frame-src 'self';">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - Save PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+        .save-card {
+            width: 90%;
+            max-width: 340px;
+            border: 3px solid #000;
+            border-radius: 28px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .save-title {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            text-align: center;
+        }
+        .save-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 3px solid #000;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+        }
+        .save-input::placeholder { color: #bbb; font-weight: 400; }
+        .save-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 3px solid #000;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            outline: none;
+            resize: none;
+            height: 120px;
+        }
+        .save-textarea::placeholder { color: #bbb; }
+        .save-btn {
+            width: 100%;
+            padding: 18px;
+            border: 3.5px solid #000;
+            background: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.3s ease;
+        }
+        .save-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+        .save-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .back-link {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #666;
+            text-decoration: underline;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="save-card">
+        <div class="save-title">Save Your PC</div>
+        <input type="text" class="save-input" id="nameInput" placeholder="Name this PC">
+        <textarea class="save-textarea" id="descInput" placeholder="Description (Optional)"></textarea>
+        <button class="save-btn" id="saveBtn">SAVE THIS PC</button>
+        <button class="back-link" id="backBtn">&larr; Back to Specs</button>
+    </div>
+    <script type="module" src="/src/save.js"></script>
+</body>
+</html>

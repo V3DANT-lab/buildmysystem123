@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   connect-src 'self' http://localhost:8888 http://localhost:3000 blob:;
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: blob:;
+                   worker-src 'self' blob:;
+                   frame-src 'self';">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - Tutorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            padding: 40px 24px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .tutorial-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #666;
+        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .help-icon {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .profile-wrap { position: relative; }
+        .profile-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+        }
+        .profile-menu {
+            position: absolute;
+            right: 0;
+            top: 44px;
+            min-width: 170px;
+            background: #fff;
+            border: 2.5px solid #000;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,.18);
+            z-index: 50;
+        }
+        .profile-menu[hidden] { display: none; }
+        .profile-menu .menu-email {
+            padding: 10px 14px;
+            font-size: 11px;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .profile-menu button {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 0;
+            background: #fff;
+            font: 700 12px 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .profile-menu button:hover { background: #f3f4f6; }
+        .build-title {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 36px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .build-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .prompt-container {
+            margin-bottom: 24px;
+        }
+        .prompt-input {
+            width: 100%;
+            padding: 16px;
+            border: 2.5px solid #000;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            outline: none;
+        }
+        .prompt-input:focus {
+            border-color: #3b82f6;
+        }
+        .generate-btn {
+            margin-top: 12px;
+            padding: 12px 24px;
+            border: 2.5px solid #000;
+            background: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .generate-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .category-btn {
+            padding: 18px 12px;
+            border: 2.5px solid #000;
+            border-radius: 50px;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .category-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+        .category-btn.full-width {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="tutorial-label">TUTORIAL</span>
+        <div class="header-right">
+            <div class="help-icon">?</div>
+            <div class="profile-wrap">
+                <button class="profile-circle" id="profileCircle" aria-label="Account menu">U</button>
+                <div class="profile-menu" id="profileMenu" hidden>
+                    <div class="menu-email" id="profileEmail"></div>
+                    <button type="button" id="menuDashboard">DASHBOARD</button>
+                    <button type="button" id="menuLogout">LOG OUT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="build-title">Let's Build<br>Your PC</div>
+    <div class="build-subtitle">Describe the way you use your PC</div>
+    
+    <div class="prompt-container">
+        <textarea class="prompt-input" id="promptInput" placeholder="Describe your ideal PC (e.g., 'I need a powerful workstation for 4K video editing')"></textarea>
+        <button class="generate-btn" id="generateBtn">GENERATE PC</button>
+    </div>
+    
+    <div class="category-grid">
+        <button class="category-btn">GAMING</button>
+        <button class="category-btn">VIDEO EDITING</button>
+        <button class="category-btn">EDUCATION</button>
+        <button class="category-btn">PERSONAL</button>
+        <button class="category-btn">PHOTO EDITING</button>
+        <button class="category-btn full-width">CREATIVE</button>
+    </div>
+    
+    <script type="module" src="/src/tutorial.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[dev]
+  command = "npm run dev"
+  port = 8888
+  targetPort = 5173
+  functions = "netlify/functions"
+  framework = "vite"
+
+# Never cache HTML: entry pages must always pull the newest hashed JS/CSS.
+# (Stale specs.html kept loading a stale bundle during debugging.)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Supabase Auth is client-side; there are no Express authentication proxies.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

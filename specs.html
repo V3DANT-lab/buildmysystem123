@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   connect-src 'self' http://localhost:8888 http://localhost:3000 https://unpkg.com https://www.gstatic.com blob:;
+                   script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://unpkg.com https://www.gstatic.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: blob: https://www.gstatic.com;
+                   worker-src 'self' blob:;
+                   frame-src 'self';">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - PC Specs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <!-- Pinned version: unpkg's unversioned URL 302-redirects, and floating
+         "latest" has broken rendering before. Draco decoder for our
+         compressed GLBs loads its WASM from gstatic (see CSP above). -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .specs-header {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            margin: 0 auto 40px;
+            max-width: 1500px;
+        }
+        .spec-card {
+            min-width: 0;
+            min-height: 330px;
+            border: 3px solid #000;
+            border-radius: 16px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 12px;
+            overflow: visible;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+        .spec-card:hover { background: #f9f9f9; transform: translateY(-2px); }
+        .model-wrap { width: 100%; height: 240px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; padding: 10px; }
+        .model-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #999; background: #f5f5f5; border-radius: 8px; font-size: 11px; font-weight: 600; }
+        /* Without this, `display:flex` above beats the UA stylesheet's
+           [hidden]{display:none}, so the fallback panel covers the canvas
+           FOREVER — the exact bug that hid every rendered model. */
+        .model-fallback[hidden] { display: none; }
+        .model-fallback i { font-size: 32px; opacity: .6; }
+        .spec-model { width: 100%; height: 100%; min-height: 220px; display: block; background: transparent; --poster-color: transparent; }
+        .spec-model::part(default-progress-bar) { display: none; }
+        model-viewer { width: 100%; height: 100%; display: block; background: transparent; --poster-color: transparent; }
+        .spec-card i { font-size: 24px; margin: 2px 0 6px; }
+        .spec-label { font-size: 9px; font-weight: 600; text-align: center; letter-spacing: .5px; line-height: 1.2; }
+        .spec-value { font-size: 10px; font-weight: 700; color: #3b82f6; margin-top: 4px; text-align: center; line-height: 1.35; overflow-wrap: anywhere; }
+        @media (max-width: 1200px) { .specs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 700px) { .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .spec-card { min-height: 300px; padding: 9px; } .model-wrap { height: 200px; } }
+        @media (max-width: 430px) { .specs-grid { grid-template-columns: 1fr; } .spec-card { min-height: 330px; } .model-wrap { height: 230px; } }
+        .actions-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+        .action-btn {
+            width: 85%;
+            max-width: 320px;
+            padding: 18px;
+            border: 3.5px solid #000;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .action-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+        .action-btn.primary {
+            background: #000;
+            color: #fff;
+        }
+        .action-btn.primary:hover {
+            background: #fff;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="specs-header">Your PC Specs are ready</div>
+    <div class="specs-grid" id="specsGrid">
+        <!-- 15 spec cards will be populated by JavaScript -->
+    </div>
+    <div class="actions-section">
+        <button class="action-btn primary" id="buyBtn">BUY NOW</button>
+        <button class="action-btn" id="retryBtn">NOT SATISFIED? SEE MORE</button>
+        <button class="action-btn" id="saveBtn">ADD TO DASHBOARD</button>
+    </div>
+    <script type="module" src="/src/specs.js"></script>
+</body>
+</html>

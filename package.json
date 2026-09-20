@@ -1,0 +1,31 @@
+{
+  "name": "buildmysystem",
+  "version": "1.0.0",
+  "description": "BuildMySystem - AI PC builder with Supabase Auth, Supabase database, and Groq",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server.js",
+    "server:dev": "nodemon server.js",
+    "start": "concurrently \"npm run server\" \"npm run dev\"",
+    "start:dev": "concurrently \"npm run server:dev\" \"npm run dev\"",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:reset": "supabase db reset",
+    "setup": "npm install && supabase start && npm run server:dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.1",
+    "supabase": "^1.126.0",
+    "vite": "^4.4.9"
+  }
+}

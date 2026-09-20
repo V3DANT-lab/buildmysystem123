@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - Compare Builds</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   connect-src 'self' http://localhost:8888 http://localhost:3000 blob:;
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: blob:;
+                   worker-src 'self' blob:;
+                   frame-src 'self';">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fff; min-height: 100vh; padding: 32px 16px 48px; }
+        .wrap { max-width: 1100px; margin: 0 auto; }
+        h1 { text-align: center; font-weight: 800; font-size: 22px; letter-spacing: 2px; margin-bottom: 6px; }
+        .sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 22px; }
+        .pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+        .picker label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+        .picker select { width: 100%; padding: 12px 14px; border: 3px solid #000; border-radius: 12px; font: 600 13px 'Poppins', sans-serif; background: #fff; }
+        .table-wrap { overflow-x: auto; border: 3px solid #000; border-radius: 16px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+        th { background: #000; color: #fff; font-size: 11px; letter-spacing: 1px; }
+        tr.diff td { background: #fff7ed; }
+        tr.diff td.diff-tag { color: #ea580c; font-weight: 700; }
+        td.slot { font-weight: 700; white-space: nowrap; }
+        td.diff-tag { font-size: 11px; color: #999; }
+        .empty { text-align: center; padding: 40px 20px; color: #666; font-size: 14px; }
+        .row-btns { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+        .btn { padding: 14px 26px; border: 3px solid #000; background: #fff; font: 700 13px 'Poppins', sans-serif; letter-spacing: 1px; cursor: pointer; border-radius: 50px; }
+        .btn.primary { background: #000; color: #fff; }
+        .btn:hover { opacity: .85; }
+        @media (max-width: 640px) { .pickers { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>COMPARE BUILDS</h1>
+        <p class="sub">Side-by-side specs. Highlighted rows differ.</p>
+        <div class="pickers">
+            <div class="picker">
+                <label for="buildA">BUILD A</label>
+                <select id="buildA"></select>
+            </div>
+            <div class="picker">
+                <label for="buildB">BUILD B</label>
+                <select id="buildB"></select>
+            </div>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+            <div class="empty" id="emptyMsg">Loading builds…</div>
+            <table id="cmpTable" hidden>
+                <thead>
+                    <tr><th>COMPONENT</th><th id="headA">A</th><th id="headB">B</th><th></th></tr>
+                </thead>
+                <tbody id="cmpBody"></tbody>
+            </table>
+        </div>
+        <div class="row-btns">
+            <button class="btn" id="backBtn">&larr; Back to Specs</button>
+            <button class="btn primary" id="shopBtn">Shop Build A <i class="fas fa-external-link-alt"></i></button>
+        </div>
+    </div>
+    <script type="module" src="/src/compare.js"></script>
+</body>
+</html>

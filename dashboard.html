@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   connect-src 'self' http://localhost:8888 http://localhost:3000 blob:;
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
+                   img-src 'self' data: blob:;
+                   worker-src 'self' blob:;
+                   frame-src 'self';">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 2.5px solid #000;
+            background: #fff;
+        }
+        
+        .navbar-brand {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: #000;
+        }
+        
+        .profile-circle {
+            width: 44px;
+            height: 44px;
+            border: 2.5px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+        
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dashboard-title {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 800;
+            font-size: 36px;
+            color: #000;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .computers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .computer-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 24px;
+            border: 2.5px solid #000;
+            border-radius: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .computer-card:hover {
+            background: #f9f9f9;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .computer-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background: #f5f5f5;
+            border-radius: 12px;
+        }
+        
+        .computer-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #000;
+            text-align: center;
+            word-break: break-word;
+        }
+        
+        .edit-btn {
+            padding: 10px 20px;
+            border: 2px solid #000;
+            border-radius: 25px;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+        
+        .edit-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-state-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state-subtext {
+            font-size: 14px;
+            color: #bbb;
+        }
+        
+        .create-btn {
+            padding: 14px 32px;
+            border: 2.5px solid #000;
+            border-radius: 40px;
+            background: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 32px;
+        }
+        
+        .create-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+        
+        .loading {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            border: 2px solid #000;
+            border-radius: 20px;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">BuildMySystem</div>
+        <div class="nav-right">
+            <button class="logout-btn" id="logoutBtn">LOGOUT</button>
+            <div class="profile-circle" id="profileCircle">
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        <h1 class="dashboard-title">Your Saved Computers</h1>
+        <div class="computers-container" id="computersContainer">
+            <div class="loading">
+                <div class="spinner"></div>
+                Loading your computers...
+            </div>
+        </div>
+        <button class="create-btn" id="createBtn">+ CREATE NEW</button>
+    </div>
+
+    <script type="module" src="/src/dashboard.js"></script>
+</body>
+</html>

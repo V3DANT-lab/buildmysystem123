@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildMySystem - Login</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob:; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; worker-src 'self' blob:;">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=League+Spartan:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="/assets/favicon2.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #e8e8e8; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .login-card { background: rgba(255,255,255,.9); border: 2px solid #000; border-radius: 24px; padding: 36px 30px; width: 100%; max-width: 380px; text-align: center; }
+        .login-title { font-weight: 700; font-size: 13px; letter-spacing: 2px; margin-bottom: 24px; }
+        .field { width: 100%; padding: 15px 18px; border: 2.5px solid #000; border-radius: 14px; background: #fff; font: 500 14px 'Poppins', sans-serif; outline: none; margin-bottom: 12px; }
+        .submit-btn { width: 100%; padding: 16px 20px; border: 3px solid #000; border-radius: 50px; background: #000; color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 1px; cursor: pointer; margin-top: 4px; transition: .2s; }
+        .submit-btn:hover { background: #fff; color: #000; }
+        .submit-btn:disabled { opacity: .55; cursor: wait; }
+        .toggle-btn { border: 0; background: transparent; text-decoration: underline; cursor: pointer; margin-top: 18px; font: 600 12px 'Poppins', sans-serif; }
+        .pw-wrap { position: relative; margin-bottom: 12px; }
+        .pw-wrap .field { margin-bottom: 0; padding-right: 48px; }
+        .eye-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; cursor: pointer; font-size: 17px; line-height: 1; padding: 6px; color: #333; }
+        .status { min-height: 22px; margin-top: 14px; font-size: 12px; line-height: 1.5; color: #b00020; }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <div class="login-title" id="loginTitle">LOG IN TO CONTINUE</div>
+        <form id="loginForm">
+            <input class="field" id="nameInput" type="text" autocomplete="name" placeholder="Full name" maxlength="80" style="display:none">
+            <input class="field" id="emailInput" type="email" autocomplete="email" placeholder="Email address" required>
+            <div class="pw-wrap">
+                <input class="field" id="passwordInput" type="password" autocomplete="current-password" placeholder="Password (6+ characters)" minlength="6" required>
+                <button class="eye-btn" id="eyeBtn" type="button" aria-label="Show password">👁</button>
+            </div>
+            <button class="submit-btn" id="submitBtn" type="submit">LOG IN</button>
+        </form>
+        <div class="status" id="statusMessage" aria-live="polite"></div>
+        <button class="toggle-btn" id="toggleModeBtn" type="button">New here? Create an account</button>
+    </main>
+    <script type="module" src="/src/login.js"></script>
+</body>
+</html>
